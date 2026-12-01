@@ -45,6 +45,32 @@ test("a plain human note passes", () => {
   assert.equal(r.matches.length, 0);
 });
 
+test("paired that-clauses are flagged in the default scan", () => {
+  const cases = [
+    "The issue isn’t that the team needs to rebuild the old billing service before the next launch. It’s that failures are invisible.",
+    "The issue isn't that searches take too long. It's that the failed searches never reach the logs.",
+    "The concern is not that the queue holds 40 requests. It is that completed jobs remain in it.",
+  ];
+  for (const text of cases) {
+    const hits = scan(engine, text).matches.filter((hit) => hit.id === "paired-contrast-001");
+    assert.equal(hits.length, 1, text);
+    assert.ok(hits[0].fix);
+  }
+});
+
+test("the paired-contrast rule leaves separate statements and quoted text alone", () => {
+  const cases = [
+    "The account isn’t active. It’s been closed since May.",
+    "The issue isn’t that the queue lost the request. Two retries failed. It’s that the alert never fired.",
+    "The issue isn't that the file was empty.\n\nIt's that we never saved the revision.",
+    "> The issue isn't that the file was empty. It's that we never saved the revision.",
+    "The service isn’t that complicated. It’s already deployed.",
+  ];
+  for (const text of cases) {
+    assert.ok(!scan(engine, text).matches.some((hit) => hit.id === "paired-contrast-001"), text);
+  }
+});
+
 test("overlapping matches collapse to one mark unless overlap is asked for", () => {
   const text = "It is not a tool, it's a movement.";
   const one = scan(engine, text, { tiers: ["flag", "hint"] }).matches;

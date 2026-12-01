@@ -122,6 +122,7 @@ OWN = [
     ("slop", r"\b(?:seamless(?:ly)?|frictionless)\s+(?:experience|integration|workflow)s?\b", "smoothness claim", "say what step goes away"),
     ("closer", r"\b(?:looking\s+forward\s+to\s+(?:hearing\s+from\s+you|connecting)|excited\s+to\s+(?:connect|explore))\b", "stock closer", "end with the one question you want answered"),
     ("closer", r"\bwould\s+(?:you\s+)?(?:love|be\s+happy)\s+to\s+(?:connect|chat|explore)\b", "stock closer", "propose a specific time or a specific question"),
+    ("paired-contrast", r"\b(?:isn['’]t|is[ \t]+not)[ \t]+that[ \t]+[^.!?\r\n]{1,200}\.[ \t]+it(?:['’]s|[ \t]+is)[ \t]+that\b", "paired that-clauses stage a contrast", "state the actual issue directly"),
 ]
 for category, pattern, note, fix in OWN:
     add("tells", category, pattern, note, fix)

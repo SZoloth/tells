@@ -34,12 +34,12 @@ Tools like [Pangram](https://www.pangram.com/) answer a different question, "did
 
 ## Where the rules come from
 
-`rules/tells.json` holds 375 rules merged by `build/build_rules.py` from four sources:
+`rules/tells.json` holds 376 rules merged by `build/build_rules.py` from four sources:
 
 - the [declauding](https://github.com/oaustegard/claude-skills) linter by Oskar Austegard (MIT): 160 sentence-shape and phrase rules
 - Sam Zoloth's kill-word list and stock-phrase bans: 102 rules
 - Sam's [Margin](https://github.com/SZoloth/margin) writing rules, kept only where the trigger is a short phrase: 101 rules
-- Tells' own rules for classic openers, closers and word forms the others miss ("I hope this email finds you well", "empowers"): 12 rules
+- Tells' own rules for classic openers, closers, rhetorical contrasts and word forms the others miss: 13 rules
 
 Typography rules (curly quotes, dash characters) are left out on purpose. Phones and Macs insert them, so they fire on people.
 
@@ -54,7 +54,7 @@ Tiers are set on half of each corpus and reported on the other half.
 
 | Tier | Rule | Count |
 | --- | --- | --- |
-| `flag` | shown by default: rare in human mail and mostly found in machine text, or a hand-curated slop phrase with no hits either way | 223 |
+| `flag` | shown by default: rare in human mail and mostly found in machine text, or a documented writing correction with no hits in either corpus | 224 |
 | `hint` | shown with `--hints`: fires in more than 1% of human messages, or not clearly more often in machine text | 150 |
 | `off` | fires in more than 8% of human messages ("let me know if", "very") | 2 |
 
