@@ -18,7 +18,7 @@ Everything the Chrome Web Store developer dashboard asks for, in order. Upload `
 > - Turn it on for any other site from the toolbar button; Chrome asks you first
 > - Right-click selected text and choose "Check with Tells" to see it marked up on a page of its own
 > - Turn it off for a site the same way
-> - 375 rules, each tested on human and machine-written text
+> - 376 rules, each tested on human and machine-written text
 > - Open source (MIT): https://github.com/SZoloth/tells
 >
 > Everything runs on your device. Tells makes no network requests and collects nothing.
