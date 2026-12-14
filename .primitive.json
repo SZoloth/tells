@@ -9,8 +9,8 @@
     "json": {"args": ["-", "--json"], "stdin": "We delve into it."},
     "tokens": {"args": ["test/fixtures/five.md"], "budget": 100},
     "eval": [
-      {"label": "recall", "cmd": ["node", "eval/score.mjs"], "metric": "held-out recall ([0-9.]+)", "min": 43.7},
-      {"label": "false-flags", "cmd": ["node", "eval/score.mjs"], "metric": "false flags ([0-9.]+)", "min": 6.4, "lower_is_better": true}
+      {"label": "recall", "cmd": ["node", "eval/score.mjs"], "data": ["eval/corpus/ai.jsonl", "eval/corpus/ham.jsonl"], "data_sha256": "b7c06a6aa0ca95b3", "metric": "held-out recall ([0-9.]+)", "min": 43.7},
+      {"label": "false-flags", "cmd": ["node", "eval/score.mjs"], "data": ["eval/corpus/ai.jsonl", "eval/corpus/ham.jsonl"], "data_sha256": "b7c06a6aa0ca95b3", "metric": "false flags ([0-9.]+)", "min": 6.4, "lower_is_better": true}
     ],
     "startup": {"args": ["--help"], "warn_over_ms": 300}
   }
