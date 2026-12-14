@@ -12,6 +12,7 @@
   const host = location.hostname;
   let field = null;
   let matches = [];
+  let total = 0;
   let ranges = [];
   let rectsByMatch = [];
   let timer = 0;
@@ -121,7 +122,9 @@
   function check() {
     if (!field || !active()) return reset();
     const { text, nodes } = readField(field);
-    matches = text.trim() ? scan(engine, text, { tiers: settings.hints ? ["flag", "hint"] : ["flag"], limit: 200 }).matches : [];
+    const found = text.trim() ? scan(engine, text, { tiers: settings.hints ? ["flag", "hint"] : ["flag"], limit: 200 }) : { matches: [], total: 0 };
+    matches = found.matches;
+    total = found.total;
     ranges = [];
     if (nodes && nodes.length) {
       for (const m of matches) {
@@ -136,8 +139,8 @@
       }
     }
     if (current >= matches.length) current = -1;
-    count.querySelector("b").textContent = matches.length;
-    count.querySelector(".lbl").textContent = matches.length === 1 ? "tell" : "tells";
+    count.querySelector("b").textContent = total;
+    count.querySelector(".lbl").textContent = total === 1 ? "tell" : "tells";
     place();
   }
 
@@ -196,9 +199,10 @@
     const opening = current < 0;
     current = i;
     note.querySelector(".num").textContent = `Tell ${i + 1}`;
-    note.setAttribute("aria-label", `Tell ${i + 1} of ${matches.length}`);
-    live.textContent = `Tell ${i + 1} of ${matches.length}: ${cap(m.fix || m.note)}. ${m.fix ? cap(m.note) + "." : ""}`;
-    note.querySelector(".of").textContent = `of ${matches.length}`;
+    const shown = total > matches.length ? `${matches.length} marked, ${total} in all` : `${matches.length}`;
+    note.setAttribute("aria-label", `Tell ${i + 1} of ${shown}`);
+    live.textContent = `Tell ${i + 1} of ${shown}: ${cap(m.fix || m.note)}. ${m.fix ? cap(m.note) + "." : ""}`;
+    note.querySelector(".of").textContent = `of ${shown}`;
     note.querySelector(".fix").textContent = cap(m.fix || m.note);
     note.querySelector(".why").innerHTML = `${m.fix ? esc(cap(m.note)) + " · " : ""}<q>${esc(m.text.length > 70 ? m.text.slice(0, 67) + "…" : m.text)}</q>`;
     note.querySelector(".prev").disabled = i === 0;
@@ -228,6 +232,7 @@
   }
   function reset() {
     matches = [];
+    total = 0;
     ranges = [];
     hideNote();
     place();

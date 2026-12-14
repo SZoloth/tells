@@ -59,7 +59,7 @@ export function mountGalley(root, { engine, placeholder = "Paste a draft or a me
   const notes = root.querySelector(".g-notes");
   const seen = new Set();
   let tiers = ["flag"];
-  let result = { matches: [], words: 0 };
+  let result = { matches: [], total: 0, words: 0 };
   const narrow = matchMedia("(max-width: 859.98px)");
   let current = -1;
   let keys = [];
@@ -76,7 +76,7 @@ export function mountGalley(root, { engine, placeholder = "Paste a draft or a me
 
   function render() {
     const text = input.value;
-    result = text.trim() ? scan(engine, text, { tiers }) : { matches: [], words: 0 };
+    result = text.trim() ? scan(engine, text, { tiers }) : { matches: [], total: 0, words: 0 };
     let html = "";
     let at = 0;
     result.matches.forEach((m, i) => {

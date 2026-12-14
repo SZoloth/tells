@@ -141,3 +141,49 @@ test("the extension builds, its content script parses, and no extension file cal
     }
   }
 });
+
+test("counts and rates cover every match even when the listed matches are capped", () => {
+  const text = "We delve into it.\n".repeat(2000);
+  const r = scan(engine, text);
+  assert.equal(r.matches.length, 500);
+  assert.equal(r.total, 2000);
+  assert.equal(r.truncated, true);
+  assert.equal(r.perHundredWords, 25);
+  const small = scan(engine, "We delve into it.\n".repeat(3));
+  assert.equal(small.total, 3);
+  assert.equal(small.matches.length, 3);
+  assert.ok(!small.truncated);
+});
+
+test("the cap keeps the earliest matches", () => {
+  const r = scan(engine, "We delve into it.\n".repeat(50), { limit: 10 });
+  assert.equal(r.matches.length, 10);
+  assert.equal(r.total, 50);
+  assert.equal(r.matches[9].start, 9 * 18 + 3);
+});
+
+test("--hints never removes a flag match", () => {
+  const text = "It was genuinely good.";
+  const flags = scan(engine, text).matches;
+  const both = scan(engine, text, { tiers: ["flag", "hint"] }).matches;
+  assert.ok(flags.length);
+  for (const f of flags) assert.ok(both.some((m) => m.id === f.id && m.start === f.start && m.end === f.end), f.id);
+  for (let i = 1; i < both.length; i++) assert.ok(both[i].start >= both[i - 1].end, "still one mark per span");
+});
+
+test("a capped list fills with flags before hints, so --hints never drops a flag the default run lists", () => {
+  const text = "We might potentially win. ".repeat(2) + "a rich tapestry. ".repeat(3);
+  const flagsOnly = scan(engine, text).matches;
+  assert.ok(flagsOnly.length >= 3);
+  const uncapped = scan(engine, text, { tiers: ["flag", "hint"] });
+  assert.ok(uncapped.matches.some((m) => m.tier === "hint" && m.start < flagsOnly[0].start), "a hint sits before the first flag");
+  const hinted = scan(engine, text, { tiers: ["flag", "hint"], limit: flagsOnly.length });
+  assert.deepEqual(hinted.matches.map((m) => m.start), flagsOnly.map((m) => m.start));
+  assert.ok(hinted.matches.every((m) => m.tier === "flag"));
+});
+
+test("limit must be a whole number from 0 up", () => {
+  assert.equal(scan(engine, "We delve into it.", { limit: 0 }).matches.length, 0);
+  assert.equal(scan(engine, "We delve into it.", { limit: 0 }).total, 1);
+  for (const limit of [-1, 1.5, NaN, "5"]) assert.throws(() => scan(engine, "We delve.", { limit }), RangeError);
+});

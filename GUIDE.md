@@ -9,9 +9,9 @@ node bin/tells.mjs draft.md --hints    # add the weaker rules
 node bin/tells.mjs draft.md --json
 ```
 
-Each finding is one line: `line:col rule "matched words" advice`. The last line is `N tells in M words`.
+Each finding is one line: `line:col rule "matched words" advice`. The last line is `N tells in M words`; past 500 findings it lists the first 500 and says `500 of N tells shown`.
 
-`--json` prints `{"matches":[{line,col,start,end,id,text,note,fix?}],"words":N,"perHundredWords":N}`, plus `tier` with `--hints`. `start`, `end` and `col` count UTF-16 units.
+`--json` prints `{"matches":[{line,col,start,end,id,text,note,fix?}],"total":N,"truncated":bool,"words":N,"perHundredWords":N}` (`total` and the rate count every tell, even when `matches` is cut at 500), plus `tier` with `--hints`. `start`, `end` and `col` count UTF-16 units.
 
 Exit 0: nothing found. Exit 1: tells found. Exit 2: wrong call.
 

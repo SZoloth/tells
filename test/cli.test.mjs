@@ -83,3 +83,23 @@ test("a file called guide is never passed unscanned", () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("a capped list says so in the summary line and in the JSON, and the rate counts every tell", () => {
+  const input = "We delve into it.\n".repeat(2000);
+  const text = run(["-"], input);
+  assert.equal(text.stdout.trim().split("\n").at(-1), "500 of 2000 tells shown in 8000 words");
+  assert.equal(text.status, 1);
+  const out = JSON.parse(run(["-", "--json"], input).stdout);
+  assert.deepEqual([out.matches.length, out.total, out.truncated, out.perHundredWords], [500, 2000, true, 25]);
+  const small = JSON.parse(run(["-", "--json"], DIRTY).stdout);
+  assert.equal(small.total, 1);
+  assert.ok(!small.truncated);
+});
+
+test("--hints keeps every finding the default run reports", () => {
+  const input = "It was genuinely good.";
+  const flags = JSON.parse(run(["-", "--json"], input).stdout).matches.map((m) => m.id);
+  const hinted = JSON.parse(run(["-", "--json", "--hints"], input).stdout).matches.map((m) => m.id);
+  assert.ok(flags.length);
+  for (const id of flags) assert.ok(hinted.includes(id), id);
+});

@@ -15,13 +15,13 @@ const nf = new Intl.NumberFormat();
 const live = document.querySelector("[data-live]");
 let said = -1;
 let idle = 0;
-const report = ({ matches, words }) => {
+const report = ({ matches, total, truncated, words }) => {
   sum.textContent = !words ? "Paste a draft, an email or a message."
-    : matches.length ? `${nf.format(matches.length)} ${matches.length === 1 ? "tell" : "tells"} in ${nf.format(words)} words`
+    : total ? `${nf.format(total)} ${total === 1 ? "tell" : "tells"} in ${nf.format(words)} words${truncated ? `; the first ${nf.format(matches.length)} are marked` : ""}`
     : `No tells in ${nf.format(words)} words. That doesn’t prove a person wrote it.`;
   // Screen readers hear the count only when it changes, after a pause in typing.
   clearTimeout(idle);
-  idle = setTimeout(() => { if (matches.length !== said) { said = matches.length; live.textContent = sum.textContent; } }, 1000);
+  idle = setTimeout(() => { if (total !== said) { said = total; live.textContent = sum.textContent; } }, 1000);
 };
 galley.onChange = report;
 galley.setTiers(hints.checked ? ["flag", "hint"] : ["flag"]);

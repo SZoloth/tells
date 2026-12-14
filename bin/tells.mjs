@@ -7,6 +7,7 @@ const USAGE = "usage: tells FILE|- [--hints] [--json]";
 const HELP = `${USAGE}
 
 Prints one line per tell: line:col rule "matched words" advice
+At most 500 are listed; the last line then says "500 of N tells shown".
   -         read standard input
   tells guide   print the agent guide (scan a file named guide as ./guide)
   --hints   also the weaker rules
@@ -70,7 +71,7 @@ if (args.includes("--json")) {
     const words = m.text.replace(/\s+/g, " ");
     console.log(`${m.line}:${m.col} ${m.id} "${words.length > 40 ? words.slice(0, 39) + "…" : words}" ${m.fix || m.note}`);
   }
-  console.log(`${matches.length} tells in ${result.words} words`);
+  console.log(`${result.truncated ? `${matches.length} of ${result.total} tells shown` : `${result.total} tells`} in ${result.words} words`);
 }
 // Not process.exit(): that can cut off output still waiting in a pipe.
-process.exitCode = matches.length ? 1 : 0;
+process.exitCode = result.total ? 1 : 0;
