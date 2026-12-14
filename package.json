@@ -6,6 +6,6 @@
   "license": "MIT",
   "main": "src/tells.js",
   "bin": { "tells": "bin/tells.mjs" },
-  "files": ["src", "rules", "bin"],
+  "files": ["src", "rules", "bin", "GUIDE.md"],
   "scripts": { "test": "node --test test/*.test.mjs" }
 }

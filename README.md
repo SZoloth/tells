@@ -8,6 +8,7 @@ Try it at [szoloth.com/tells](https://szoloth.com/tells).
 node bin/tells.mjs draft.md          # one tell per line: line:col rule "words" advice
 node bin/tells.mjs draft.md --hints  # also the weaker rules
 cat email.txt | node bin/tells.mjs - --json
+node bin/tells.mjs guide             # the guide for agents (GUIDE.md)
 ```
 
 The command exits 0 when it finds nothing, 1 when it finds tells and 2 when it was called wrong, so a script can gate on it.

@@ -8,6 +8,7 @@ const HELP = `${USAGE}
 
 Prints one line per tell: line:col rule "matched words" advice
   -         read standard input
+  tells guide   print the agent guide (scan a file named guide as ./guide)
   --hints   also the weaker rules
   --json    JSON with start/end offsets and line/col (col counts UTF-16 units)
 
@@ -21,6 +22,14 @@ function fail(why) {
 const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
   console.log(HELP);
+  process.exit(0);
+}
+if (args.length === 1 && args[0] === "guide") {
+  // A script gating on a file called "guide" must not pass it unscanned.
+  if (fs.statSync("guide", { throwIfNoEntry: false })?.isFile()) fail('"guide" is also a file here; scan it as ./guide, or run this from another folder');
+  const guide = fs.readFileSync(new URL("../GUIDE.md", import.meta.url), "utf8");
+  // Exit only once the pipe has taken it all.
+  await new Promise((done) => process.stdout.write(guide, done));
   process.exit(0);
 }
 const unknown = args.find((a) => a.startsWith("-") && !["-", "--hints", "--json"].includes(a));

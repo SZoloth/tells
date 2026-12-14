@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const bin = fileURLToPath(new URL("../bin/tells.mjs", import.meta.url));
 const run = (args, input = "") => spawnSync(process.execPath, [bin, ...args], { input, encoding: "utf8" });
@@ -56,4 +59,27 @@ test("--json carries line and col and leaves out constant fields", () => {
 test("--json --hints keeps the tier, since it then varies", () => {
   const out = JSON.parse(run(["-", "--json", "--hints"], "We might potentially win.").stdout);
   assert.equal(out.matches[0].tier, "hint");
+});
+
+test("guide prints the agent guide on stdout from any folder", () => {
+  const r = spawnSync(process.execPath, [bin, "guide"], { cwd: "/", encoding: "utf8" });
+  assert.equal(r.status, 0);
+  assert.equal(r.stderr, "");
+  assert.equal(r.stdout, readFileSync(new URL("../GUIDE.md", import.meta.url), "utf8"));
+  assert.match(run(["--help"]).stdout, /tells guide/);
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.ok(pkg.files.includes("GUIDE.md"), "the guide ships in the package");
+});
+
+test("a file called guide is never passed unscanned", () => {
+  const dir = mkdtempSync(join(tmpdir(), "tells-"));
+  try {
+    writeFileSync(join(dir, "guide"), DIRTY);
+    const at = (arg) => spawnSync(process.execPath, [bin, arg], { cwd: dir, encoding: "utf8" });
+    assert.equal(at("guide").status, 2);
+    assert.match(at("guide").stderr, /\.\/guide/);
+    assert.equal(at("./guide").status, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
