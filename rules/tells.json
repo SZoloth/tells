@@ -29,11 +29,12 @@
    "note": "not-because / because",
    "fix": null,
    "source": "declauding",
-   "tier": "hint",
+   "tier": "flag",
    "qa": {
     "human_docs": 0,
     "machine_docs": 0
-   }
+   },
+   "paired": true
   },
   {
    "id": "negation-first-003",
@@ -43,11 +44,12 @@
    "note": "doesn't just X, it Y's",
    "fix": null,
    "source": "declauding",
-   "tier": "hint",
+   "tier": "flag",
    "qa": {
     "human_docs": 0,
     "machine_docs": 0
-   }
+   },
+   "paired": true
   },
   {
    "id": "negation-first-004",
@@ -5148,16 +5150,17 @@
   {
    "id": "negation-first-008",
    "category": "negation-first",
-   "pattern": "\\b(?:is|are|was|isn't|aren't|wasn't)\\s+(?:not\\s+)?just\\s+(?:a|an|another|the)\\s+[^,.;]{2,40}[,;—–-]\\s*(?:it|they|this|we)(?:'s|'re|\\s+is|\\s+are)\\b",
+   "pattern": "\\b(?:(?:is|are|was|it['’]s)\\s+not|(?:isn|aren|wasn)['’]t)\\s+just\\s+(?:a|an|another|the)\\s+[^,.;]{2,40}[,;—–-]\\s*(?:it|they|this|we)(?:'s|'re|\\s+is|\\s+are)\\b",
    "flags": "gi",
    "note": "'not just X, it's Y' pivot",
    "fix": "say what it is",
    "source": "tells",
-   "tier": "hint",
+   "tier": "flag",
    "qa": {
     "human_docs": 0,
     "machine_docs": 0
-   }
+   },
+   "paired": true
   },
   {
    "id": "slop-002",
@@ -5269,6 +5272,221 @@
    "qa": {
     "human_docs": 0,
     "machine_docs": 0
+   },
+   "paired": true
+  },
+  {
+   "id": "paired-contrast-002",
+   "category": "paired-contrast",
+   "pattern": "\\b(?:this|it|that)(?:['’]s\\s+not|\\s+(?:is|was)\\s+not|\\s+(?:is|was)n['’]t)\\s+(?:(?:just|only|merely|really)\\s+)?about\\s+[^.!?\\r\\n;—–,]{2,60}(?:[.;,—–]|\\s-)\\s*it(?:['’]s|\\s+is|\\s+was)\\s+about\\b",
+   "flags": "gi",
+   "note": "'not about X, it's about Y' pivot",
+   "fix": "say what it is about",
+   "source": "tells",
+   "tier": "flag",
+   "paired": true,
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "paired-contrast-003",
+   "category": "paired-contrast",
+   "pattern": "\\bthe\\s+(?:hard|hardest|tricky|interesting|difficult|real)\\s+(?:part|problem)\\s+(?:isn['’]t|is\\s+not|wasn['’]t|was\\s+not)\\s+[^.!?\\r\\n;—–,]{1,50}(?:[.;,—–]|\\s-)\\s*it(?:['’]s|\\s+is|\\s+was)\\b",
+   "flags": "gi",
+   "note": "'the hard part isn't X, it's Y' pivot",
+   "fix": "name the hard part directly",
+   "source": "tells",
+   "tier": "flag",
+   "paired": true,
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "paired-contrast-004",
+   "category": "paired-contrast",
+   "pattern": "\\b(we|it|they)\\s+(?:don['’]t|doesn['’]t|do\\s+not|does\\s+not)\\s+(?:just|merely|simply)\\s+[^.!?\\r\\n;—–,]{2,60}[,;—–]\\s*\\1\\b",
+   "flags": "gi",
+   "note": "'we don't just X, we Y' pivot",
+   "fix": "say what it does",
+   "source": "tells",
+   "tier": "flag",
+   "paired": true,
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "staging-012",
+   "category": "staging",
+   "pattern": "(?:^|(?<=[.!?][ \\t\\n]))(?:the\\s+(?:result|takeaway|best\\s+part|catch|bottom\\s+line|kicker)|so\\s+what\\s+does\\s+this\\s+mean|why\\s+does\\s+(?:this|that)\\s+matter|what['’]s\\s+the\\s+bottom\\s+line)\\?(?=\\s+\\S)",
+   "flags": "gim",
+   "note": "question staged to answer itself",
+   "fix": "state the answer",
+   "source": "tells",
+   "tier": "flag",
+   "paired": true,
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "significance-022",
+   "category": "significance",
+   "pattern": "\\bthe\\s+real\\s+(?:challenge|opportunity|constraint|unlock|difference)\\s+(?:is|here|was)\\b",
+   "flags": "gi",
+   "note": "'the real X' signals depth it hasn't shown",
+   "fix": "state the thing directly",
+   "source": "tells",
+   "tier": "flag",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "negation-first-009",
+   "category": "negation-first",
+   "pattern": "\\bnot\\s+only\\s+[^.!?\\r\\n]{1,60}?,\\s+but\\s+(?:also|it)\\b",
+   "flags": "gi",
+   "note": "'not only X, but also Y'",
+   "fix": "join the two claims plainly",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "negation-first-010",
+   "category": "negation-first",
+   "pattern": "\\b(?:it['’]s\\s+not|(?:this|that|it)\\s+isn['’]t)\\s+(?:just|merely|only)\\b",
+   "flags": "gi",
+   "note": "'it's not just X' setup",
+   "fix": "say what it is",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "concession-001",
+   "category": "concession",
+   "pattern": "^[ \\t]*(?:to\\s+be\\s+sure|admittedly),",
+   "flags": "gim",
+   "note": "reflex concession",
+   "fix": "answer the objection or cut it",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "filler-010",
+   "category": "filler",
+   "pattern": "\\b(?:i\\s+think\\s+maybe|it\\s+seems\\s+like\\s+perhaps)\\b",
+   "flags": "gi",
+   "note": "stacked hedge",
+   "fix": "keep one hedge",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "copula-006",
+   "category": "copula",
+   "pattern": "\\bconstitutes\\b",
+   "flags": "gi",
+   "note": "'constitutes' where 'is' works",
+   "fix": "use 'is'",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "header-001",
+   "category": "header",
+   "pattern": "^ {0,3}#{1,6}[ \\t]+[^\\n]*,[^\\n]*$",
+   "flags": "gim",
+   "note": "comma-clause heading",
+   "fix": "name the content in a few words",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 2.1
+   }
+  },
+  {
+   "id": "header-002",
+   "category": "header",
+   "pattern": "^ {0,3}#{1,6}[ \\t]+(?:[^\\n]*\\b(?:is|are)[ \\t]+dead\\b|[^\\n]*\\blong[ \\t]+live\\b|(?:the[ \\t]+)?death[ \\t]+of\\b)[^\\n]*$",
+   "flags": "gim",
+   "note": "obituary heading",
+   "fix": "name what changed",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "header-003",
+   "category": "header",
+   "pattern": "^ {0,3}#{1,6}[ \\t]+(?:what|why|how)\\b[^\\n?]*$",
+   "flags": "gim",
+   "note": "coy heading",
+   "fix": "name the content",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
+   }
+  },
+  {
+   "id": "header-004",
+   "category": "header",
+   "pattern": "^ {0,3}#{1,6}[ \\t]+(?:(?:\\w+[ \\t]+){0,2}\\w+(?:ship|tion|sion|ment|ance|ence|ity|ness)[ \\t]+(?:in|of|for|between|across|under)\\b[^\\n]*|\\w+[ \\t]+\\w+(?:ship|tion|sion|ment|ance|ence|ity|ness)[ \\t]*|\\w+ing[ \\t]+(?:a|an|the)\\b[^\\n]*)$",
+   "flags": "gim",
+   "note": "nominalized heading",
+   "fix": "name the content with a verb or a plain noun",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 6.3
+   }
+  },
+  {
+   "id": "header-005",
+   "category": "header",
+   "pattern": "^ {0,3}#{1,6}[ \\t]+the[ \\t]+\\w[^\\n]*$",
+   "flags": "gim",
+   "note": "heading opens with 'The'",
+   "fix": "drop the article",
+   "source": "tells",
+   "tier": "hint",
+   "qa": {
+    "human_docs": 0,
+    "machine_docs": 0
    }
   }
  ],
@@ -5288,8 +5506,8 @@
    "min_machine_share": 0.75
   },
   "tiers": {
-   "flag": 224,
-   "hint": 150,
+   "flag": 232,
+   "hint": 157,
    "off": 2
   }
  }

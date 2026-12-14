@@ -114,7 +114,7 @@ OWN = [
     ("opener", r"\bI\s+hope\s+you(?:'re|\s+are)\s+(?:doing\s+)?well\b", "stock email opener", "start with why you're writing"),
     ("opener", r"\bI\s+came\s+across\s+your\s+(?:profile|work|company|post)\b", "stock cold opener", "say what you saw and what it made you think"),
     ("opener", r"\b(?:truly|really|deeply)\s+resonate[sd]?\b", "claimed resonance with nothing behind it", "name the specific thing and why it matters to you"),
-    ("negation-first", r"\b(?:is|are|was|isn't|aren't|wasn't)\s+(?:not\s+)?just\s+(?:a|an|another|the)\s+[^,.;]{2,40}[,;—–-]\s*(?:it|they|this|we)(?:'s|'re|\s+is|\s+are)\b", "'not just X, it's Y' pivot", "say what it is"),
+    ("negation-first", r"\b(?:(?:is|are|was|it['’]s)\s+not|(?:isn|aren|wasn)['’]t)\s+just\s+(?:a|an|another|the)\s+[^,.;]{2,40}[,;—–-]\s*(?:it|they|this|we)(?:'s|'re|\s+is|\s+are)\b", "'not just X, it's Y' pivot", "say what it is"),
     ("slop", r"\bempower(?:s|ed|ing|ment)?\b", "marketing verb", "say what people can now do"),
     ("slop", r"\b(?:unlock|unleash|realize)\s+(?:the\s+|your\s+|their\s+)?(?:full\s+)?potential\b", "potential-unlocking cliché", "say what changes, with a number if you have one"),
     ("slop", r"\bin\s+today'?s\s+(?:fast[- ]paced|ever[- ]changing|rapidly\s+evolving|digital|competitive)\s+(?:world|landscape|environment|market|age|era)\b", "era-setting opener", "cut it; start with the point"),
@@ -123,9 +123,29 @@ OWN = [
     ("closer", r"\b(?:looking\s+forward\s+to\s+(?:hearing\s+from\s+you|connecting)|excited\s+to\s+(?:connect|explore))\b", "stock closer", "end with the one question you want answered"),
     ("closer", r"\bwould\s+(?:you\s+)?(?:love|be\s+happy)\s+to\s+(?:connect|chat|explore)\b", "stock closer", "propose a specific time or a specific question"),
     ("paired-contrast", r"\b(?:isn['’]t|is[ \t]+not)[ \t]+that[ \t]+[^.!?\r\n]{1,200}\.[ \t]+it(?:['’]s|[ \t]+is)[ \t]+that\b", "paired that-clauses stage a contrast", "state the actual issue directly"),
+    ("paired-contrast", r"\b(?:this|it|that)(?:['’]s\s+not|\s+(?:is|was)\s+not|\s+(?:is|was)n['’]t)\s+(?:(?:just|only|merely|really)\s+)?about\s+[^.!?\r\n;—–,]{2,60}(?:[.;,—–]|\s-)\s*it(?:['’]s|\s+is|\s+was)\s+about\b", "'not about X, it's about Y' pivot", "say what it is about"),
+    ("paired-contrast", r"\bthe\s+(?:hard|hardest|tricky|interesting|difficult|real)\s+(?:part|problem)\s+(?:isn['’]t|is\s+not|wasn['’]t|was\s+not)\s+[^.!?\r\n;—–,]{1,50}(?:[.;,—–]|\s-)\s*it(?:['’]s|\s+is|\s+was)\b", "'the hard part isn't X, it's Y' pivot", "name the hard part directly"),
+    ("paired-contrast", r"\b(we|it|they)\s+(?:don['’]t|doesn['’]t|do\s+not|does\s+not)\s+(?:just|merely|simply)\s+[^.!?\r\n;—–,]{2,60}[,;—–]\s*\1\b", "'we don't just X, we Y' pivot", "say what it does"),
+    ("staging", r"(?:^|(?<=[.!?][ \t\n]))(?:the\s+(?:result|takeaway|best\s+part|catch|bottom\s+line|kicker)|so\s+what\s+does\s+this\s+mean|why\s+does\s+(?:this|that)\s+matter|what['’]s\s+the\s+bottom\s+line)\?(?=\s+\S)", "question staged to answer itself", "state the answer"),
+    ("significance", r"\bthe\s+real\s+(?:challenge|opportunity|constraint|unlock|difference)\s+(?:is|here|was)\b", "'the real X' signals depth it hasn't shown", "state the thing directly"),
+    ("negation-first", r"\bnot\s+only\s+[^.!?\r\n]{1,60}?,\s+but\s+(?:also|it)\b", "'not only X, but also Y'", "join the two claims plainly"),
+    ("negation-first", r"\b(?:it['’]s\s+not|(?:this|that|it)\s+isn['’]t)\s+(?:just|merely|only)\b", "'it's not just X' setup", "say what it is"),
+    ("concession", r"^[ \t]*(?:to\s+be\s+sure|admittedly),", "reflex concession", "answer the objection or cut it"),
+    ("filler", r"\b(?:i\s+think\s+maybe|it\s+seems\s+like\s+perhaps)\b", "stacked hedge", "keep one hedge"),
+    ("copula", r"\bconstitutes\b", "'constitutes' where 'is' works", "use 'is'"),
+    ("header", r"^ {0,3}#{1,6}[ \t]+[^\n]*,[^\n]*$", "comma-clause heading", "name the content in a few words"),
+    ("header", r"^ {0,3}#{1,6}[ \t]+(?:[^\n]*\b(?:is|are)[ \t]+dead\b|[^\n]*\blong[ \t]+live\b|(?:the[ \t]+)?death[ \t]+of\b)[^\n]*$", "obituary heading", "name what changed"),
+    ("header", r"^ {0,3}#{1,6}[ \t]+(?:what|why|how)\b[^\n?]*$", "coy heading", "name the content"),
+    ("header", r"^ {0,3}#{1,6}[ \t]+(?:(?:\w+[ \t]+){0,2}\w+(?:ship|tion|sion|ment|ance|ence|ity|ness)[ \t]+(?:in|of|for|between|across|under)\b[^\n]*|\w+[ \t]+\w+(?:ship|tion|sion|ment|ance|ence|ity|ness)[ \t]*|\w+ing[ \t]+(?:a|an|the)\b[^\n]*)$", "nominalized heading", "name the content with a verb or a plain noun"),
+    ("header", r"^ {0,3}#{1,6}[ \t]+the[ \t]+\w[^\n]*$", "heading opens with 'The'", "drop the article"),
 ]
 for category, pattern, note, fix in OWN:
-    add("tells", category, pattern, note, fix)
+    add("tells", category, pattern, note, fix, flags="gim" if category in ("header", "concession", "staging") else "gi")
+
+# paired: both halves of a staged construction are on the page, so ruleqa may flag it with no corpus hits.
+for r in rules:
+    if r["id"] in ['negation-first-002', 'negation-first-003', 'negation-first-008'] or (r["source"] == "tells" and r["category"] in ("paired-contrast", "staging")):
+        r["paired"] = True
 
 doc = {
     "name": "tells",

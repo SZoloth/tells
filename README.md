@@ -5,10 +5,12 @@ Tells finds the phrases and sentence shapes that make prose read machine-made, a
 Try it at [szoloth.com/tells](https://szoloth.com/tells).
 
 ```sh
-node bin/tells.mjs draft.md          # flagged tells, one per line
+node bin/tells.mjs draft.md          # one tell per line: line:col rule "words" advice
 node bin/tells.mjs draft.md --hints  # also the weaker rules
 cat email.txt | node bin/tells.mjs - --json
 ```
+
+The command exits 0 when it finds nothing, 1 when it finds tells and 2 when it was called wrong, so a script can gate on it.
 
 ```js
 import { compile, scan } from "./src/tells.js";
@@ -34,12 +36,12 @@ Tools like [Pangram](https://www.pangram.com/) answer a different question, "did
 
 ## Where the rules come from
 
-`rules/tells.json` holds 376 rules merged by `build/build_rules.py` from four sources:
+`rules/tells.json` holds 391 rules merged by `build/build_rules.py` from four sources:
 
 - the [declauding](https://github.com/oaustegard/claude-skills) linter by Oskar Austegard (MIT): 160 sentence-shape and phrase rules
 - Sam Zoloth's kill-word list and stock-phrase bans: 102 rules
 - Sam's [Margin](https://github.com/SZoloth/margin) writing rules, kept only where the trigger is a short phrase: 101 rules
-- Tells' own rules for classic openers, closers, rhetorical contrasts and word forms the others miss: 13 rules
+- Tells' own rules for classic openers, closers, rhetorical contrasts and word forms the others miss: 28 rules
 
 Typography rules (curly quotes, dash characters) are left out on purpose. Phones and Macs insert them, so they fire on people.
 
@@ -54,8 +56,8 @@ Tiers are set on half of each corpus and reported on the other half.
 
 | Tier | Rule | Count |
 | --- | --- | --- |
-| `flag` | shown by default: rare in human mail and mostly found in machine text, or a documented writing correction with no hits in either corpus | 224 |
-| `hint` | shown with `--hints`: fires in more than 1% of human messages, or not clearly more often in machine text | 150 |
+| `flag` | shown by default: rare in human mail and mostly found in machine text, or, with no hits in either corpus, a documented writing correction or a contrast with both halves on the page | 232 |
+| `hint` | shown with `--hints`: fires in more than 1% of human messages, or not clearly more often in machine text. Heading rules never go higher, because the human corpus has no headings | 157 |
 | `off` | fires in more than 8% of human messages ("let me know if", "very") | 2 |
 
 Held-out results with the default tier:
@@ -76,6 +78,7 @@ Rerun the pipeline when the sources change:
 ```sh
 python3 build/build_rules.py    # merge the sources
 node eval/ruleqa.mjs            # needs the local corpora in eval/corpus/
+node eval/score.mjs             # recall and false flags, without changing the rules
 node eval/margin_pairs.mjs      # needs ~/.margin/margin.db
 pnpm test
 ```

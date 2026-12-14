@@ -23,6 +23,8 @@ const aiTest = split(allAi, 1);
 
 // Word-level slop lists were curated by hand from real AI text; with no hits either way they stay on.
 const CURATED = /^(opener|closer|kill-word|margin-|slop|chatbot|stock-phrase|significance|vague-attribution|conclusion-tag|transition|gap-fill|paired-contrast$)/;
+// The human corpus is email, which has no headings, so no hit there says nothing about a heading rule.
+const CAPPED = /^header$/;
 const HAM_OFF = 0.08; // fires in more than 8% of human messages: off
 const HAM_HINT = 0.01; // more than 1%: hint only
 const MIN_RATIO = 0.75; // share of a rule's per-document rate that comes from machine text
@@ -52,8 +54,9 @@ for (const r of doc.rules) {
   let tier;
   if (h > HAM_OFF) tier = "off";
   else if (h > HAM_HINT) tier = "hint";
-  else if (ratio === null) tier = CURATED.test(r.category) ? "flag" : "hint";
+  else if (ratio === null) tier = CURATED.test(r.category) || r.paired ? "flag" : "hint";
   else tier = ratio >= MIN_RATIO ? "flag" : "hint";
+  if (CAPPED.test(r.category) && tier === "flag") tier = "hint";
   r.tier = tier;
   r.qa = { human_docs: +(h * 100).toFixed(1), machine_docs: +(a * 100).toFixed(1) };
   counts[tier]++;

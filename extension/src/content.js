@@ -180,6 +180,13 @@
     if (current >= 0) showNote(current);
   }
   const schedule = () => { if (!frame) frame = requestAnimationFrame(place); };
+  // A scroll moves the underlines only if it happens in the field or in something around it.
+  function scrollMoves(target, el) {
+    if (!el) return false;
+    if (el.contains(target)) return true;
+    for (let n = el; n; n = n.parentNode || n.host) if (n === target) return true;
+    return false;
+  }
 
   // The note opens under the marked phrase (above it near the bottom of the window). For a textarea,
   // whose words can't be measured, it opens above the count instead.
@@ -294,7 +301,7 @@
     clearTimeout(timer);
     timer = setTimeout(check, 300);
   }, true);
-  addEventListener("scroll", schedule, true);
+  addEventListener("scroll", (e) => { if (scrollMoves(e.target, field)) schedule(); }, true);
   addEventListener("resize", schedule);
   // A click outside Tells closes an open note, so it never sits over the page.
   document.addEventListener("mousedown", (e) => {
