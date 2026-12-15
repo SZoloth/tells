@@ -11,7 +11,7 @@ cat email.txt | node bin/tells.mjs - --json
 node bin/tells.mjs guide             # the guide for agents (GUIDE.md)
 ```
 
-The command exits 0 when it finds nothing, 1 when it finds tells and 2 when it was called wrong, so a script can gate on it.
+The command exits 0 when it finds nothing, 1 when it finds tells and 2 when it was called wrong, so a script can gate on it. Those exit codes come from the [primitives contract](CONTRACT.md), the short set of rules every tool in this family follows when agents call it.
 
 ```js
 import { compile, scan } from "./src/tells.js";
