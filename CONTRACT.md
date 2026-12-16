@@ -32,7 +32,11 @@ These look useful, but no failure has earned them yet. `primcheck` reports a mis
 | `--json` output parses | `json` | A caller breaking on output it had to scrape. |
 | Default output stays under a token budget | `tokens` | A tool's output crowding out an agent's context in real sessions. |
 | `TOOL guide` prints a short agent guide without the network or reading or writing state (a reviewer checks that part); an installed `SKILL.md` is only a pointer to it, at most 15 non-empty lines and 200 tokens | `guide` | Agents misusing a tool whose guide had drifted from the code. |
+| A wrong call's stderr also names `--help` or `usage` | `bad_usage:hint` | An agent retrying a wrong call because the error didn't point to the usage text. |
+| Failure edges end cleanly: reader closes stdout (SIGPIPE), stdin closed or `/dev/null`, invalid UTF-8 on stdin, run finishes inside a deadline, stdout under a byte ceiling | `chaos:sigpipe`, `chaos:closed_stdin`, `chaos:invalid_utf8`, `chaos:deadline`, `chaos:ceiling` | A scheduled job or agent pipeline hanging or dumping a traceback on one of these edges. |
 | Startup stays fast | `startup` | Always a warning: this Mac's load swings too much for timing to block. |
+
+The chaos probes run with no setup: with no `chaos` key, they borrow the first `clean`, `findings`, `tokens` or `json` case. A tool with none of those skips them. Each probe is one run with its own deadline (default 5000 ms, since a quiet Mac already takes 1 to 2 s on beacon and decide), so a tool adds about as much time as five ordinary runs. A probe fails on a traceback or panic on stderr (`Traceback`, `panicked at`; also `BrokenPipeError` or `EPIPE` for SIGPIPE) or on an exit code outside the allowed set: 0, 1 or 2 (SIGPIPE also allows 141 or death by the signal). The SIGPIPE probe closes the read end after the first chunk, so it only catches a tool that is still writing then; a tool that finishes writing first passes without proving it handles a closed pipe.
 
 ## Before a tool goes public
 
@@ -54,11 +58,12 @@ Record every change below.
 
 ### Changes
 
+- Dec 15, 2026: added trial rules for failure edges (`chaos`: SIGPIPE, closed stdin, invalid UTF-8, deadline, stdout ceiling) and for a wrong call's stderr naming `--help` or `usage` (`bad_usage:hint`). They warn until a failure earns them.
 - Dec 15, 2026: Sam asked for rules that emerge from what works rather than starting strict. Only exit codes, wrong calls and pinned evals now block. Help, `--json`, token budgets and guides became trial rules. The three review-only rules now apply only before a tool goes public.
 
 ## How a repo opts in
 
-Add `.primitive.json` at the repo root. Each check is optional; leave one out and `primcheck` reports it as skipped. A starter spec for a tool that makes no judgments, so it needs no `eval`. `{}` means "use the defaults". `help` is a trial rule, so a miss only warns:
+Add `.primitive.json` at the repo root. Each check is optional; leave one out and `primcheck` reports it as skipped. The exception is `chaos`: with no `chaos` key, its probes still run on a borrowed case, as described above. A starter spec for a tool that makes no judgments, so it needs no `eval`. `{}` means "use the defaults". `help` is a trial rule, so a miss only warns:
 
 ```json
 {
@@ -73,6 +78,6 @@ Add `.primitive.json` at the repo root. Each check is optional; leave one out an
 }
 ```
 
-`cmd` is the command to run, as a list, from the repo root. `clean` and `findings` give it input that should exit 0 and exit 1. `eval` adds `cmd`, `metric` (a regex with one group), `min`, `data` and `data_sha256`. `tokens`, `json`, `guide` and `startup` take a `budget`, `args`, a `budget` and `skill`, and `warn_over_ms`.
+`cmd` is the command to run, as a list, from the repo root. `clean` and `findings` give it input that should exit 0 and exit 1. `eval` adds `cmd`, `metric` (a regex with one group), `min`, `data` and `data_sha256`. `chaos` takes `args`, `stdin`, `timeout_ms` (default 5000) and `max_stdout_bytes` (default 65536), and `args` defaults to a borrowed case as above. `tokens`, `json`, `guide` and `startup` take a `budget`, `args`, a `budget` and `skill`, and `warn_over_ms`.
 
 Run `primcheck <repo>` (or `primcheck` inside the repo). It exits 0 when no blocking rule fails, 1 when one does, and 2 when the spec itself is wrong. A spec is parsed once, when it loads. A check declared as an empty list, a field of the wrong type, a key the check doesn't take, or no checks at all is exit 2 with the field named, never a pass. Asking for a check with `--only` that the spec doesn't declare is exit 2 too.
