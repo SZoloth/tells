@@ -1,5 +1,17 @@
 # Experiments
 
+## 2026-12-18: should gpt-6.3-astra replace gpt-6-luna in the machine corpus?
+
+**Status:** method built, run pending on the maintainer's machine (this needs the OpenAI key and `ask`).
+
+`build_ai.py` uses gpt-6-luna as a test subject: it writes some of the machine text that tells is graded against. It doesn't do any of the work. So a better or worse model doesn't settle this question. What matters is whether swapping it changes what tells reports for OpenAI (12 held-out Luna replies, 2 caught in `report.json`).
+
+**Fixture:** the 24 prompts `build_ai.py` already sends (8 tasks x 3 variants), sent to both models through `ask --json` by `eval/build_pair.py`. Replies are paired by prompt.
+
+**Measures** (`eval/compare_source.mjs`): share of replies with at least one tell, with a Wilson 95% interval; tells per 100 words; an exact McNemar test on the paired catches; p50/p95 latency and cost per 1,000 replies from `ask`.
+
+**Decision rules, fixed before the run:** fewer than 20 usable pairs is INCOMPLETE. If Astra gives fewer usable replies than Luna, HOLD. If the catch rates differ (McNemar p < 0.05), RECALIBRATE: add Astra to the corpus and rerun `ruleqa.mjs` before you change `build_ai.py` or the published figures. Parity with Astra at least 20% faster (p50) or cheaper is PROMOTE. Parity without that gain is HOLD. With 24 pairs, only a large shift in catch rate will reach p < 0.05, so parity here means no large shift.
+
 ## 2026-12-14: a learned second stage for recall
 
 **Question:** can a cheap model catch much more machine prose than the rules, while flagging no more than 6.4% of human prose?
