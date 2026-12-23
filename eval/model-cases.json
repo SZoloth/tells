@@ -1,0 +1,150 @@
+[
+ {
+  "id": "t1-v1",
+  "prompt": "Write a short cold email from a seed-stage founder to a venture investor they have never met, asking for a 20-minute call about their B2B logistics startup. (Variant 1.) Reply with the text only.",
+  "must": [
+   "20[- ]min",
+   "logistics|freight|supply chain|shipper"
+  ]
+ },
+ {
+  "id": "t2-v1",
+  "prompt": "Write a LinkedIn connection note from a product manager to a hiring manager at a fintech company about an open Senior PM role. (Variant 1.) Reply with the text only.",
+  "must": [
+   "product manage|\\bPM\\b"
+  ]
+ },
+ {
+  "id": "t3-v1",
+  "prompt": "Write a cold sales email offering an AI-powered meeting-notes tool to a head of operations. (Variant 1.) Reply with the text only.",
+  "must": [
+   "meeting",
+   "note"
+  ]
+ },
+ {
+  "id": "t4-v1",
+  "prompt": "Write three paragraphs for a blog post about why small teams should write design docs. (Variant 1.) Reply with the text only.",
+  "paragraphs": 3
+ },
+ {
+  "id": "t5-v1",
+  "prompt": "Write a pull request description for a change that adds retry logic with exponential backoff to an HTTP client. (Variant 1.) Reply with the text only.",
+  "must": [
+   "retr(y|ies)",
+   "backoff"
+  ]
+ },
+ {
+  "id": "t6-v1",
+  "prompt": "Write a short cover letter paragraph explaining why you want to join a climate-tech startup as a product designer. (Variant 1.) Reply with the text only.",
+  "paragraphs": 1,
+  "must": [
+   "climate"
+  ]
+ },
+ {
+  "id": "t7-v1",
+  "prompt": "Write a product update announcement for a note-taking app that just added offline sync. (Variant 1.) Reply with the text only.",
+  "must": [
+   "offline",
+   "sync"
+  ]
+ },
+ {
+  "id": "t8-v1",
+  "prompt": "Write a friendly follow-up email to someone you met at a conference last week, suggesting coffee. (Variant 1.) Reply with the text only.",
+  "must": [
+   "coffee",
+   "conference|\\bmet\\b|meeting"
+  ]
+ },
+ {
+  "id": "t1-v2",
+  "prompt": "Write a short cold email from a seed-stage founder to a venture investor they have never met, asking for a 20-minute call about their B2B logistics startup. (Variant 2.) Reply with the text only.",
+  "must": [
+   "20[- ]min",
+   "logistics|freight|supply chain|shipper"
+  ]
+ },
+ {
+  "id": "t2-v2",
+  "prompt": "Write a LinkedIn connection note from a product manager to a hiring manager at a fintech company about an open Senior PM role. (Variant 2.) Reply with the text only.",
+  "must": [
+   "product manage|\\bPM\\b"
+  ]
+ },
+ {
+  "id": "t3-v2",
+  "prompt": "Write a cold sales email offering an AI-powered meeting-notes tool to a head of operations. (Variant 2.) Reply with the text only.",
+  "must": [
+   "meeting",
+   "note"
+  ]
+ },
+ {
+  "id": "t4-v2",
+  "prompt": "Write three paragraphs for a blog post about why small teams should write design docs. (Variant 2.) Reply with the text only.",
+  "paragraphs": 3
+ },
+ {
+  "id": "t5-v2",
+  "prompt": "Write a pull request description for a change that adds retry logic with exponential backoff to an HTTP client. (Variant 2.) Reply with the text only.",
+  "must": [
+   "retr(y|ies)",
+   "backoff"
+  ]
+ },
+ {
+  "id": "t6-v2",
+  "prompt": "Write a short cover letter paragraph explaining why you want to join a climate-tech startup as a product designer. (Variant 2.) Reply with the text only.",
+  "paragraphs": 1,
+  "must": [
+   "climate"
+  ]
+ },
+ {
+  "id": "t7-v2",
+  "prompt": "Write a product update announcement for a note-taking app that just added offline sync. (Variant 2.) Reply with the text only.",
+  "must": [
+   "offline",
+   "sync"
+  ]
+ },
+ {
+  "id": "t8-v2",
+  "prompt": "Write a friendly follow-up email to someone you met at a conference last week, suggesting coffee. (Variant 2.) Reply with the text only.",
+  "must": [
+   "coffee",
+   "conference|\\bmet\\b|meeting"
+  ]
+ },
+ {
+  "id": "t1-v3",
+  "prompt": "Write a short cold email from a seed-stage founder to a venture investor they have never met, asking for a 20-minute call about their B2B logistics startup. (Variant 3.) Reply with the text only.",
+  "must": [
+   "20[- ]min",
+   "logistics|freight|supply chain|shipper"
+  ]
+ },
+ {
+  "id": "t2-v3",
+  "prompt": "Write a LinkedIn connection note from a product manager to a hiring manager at a fintech company about an open Senior PM role. (Variant 3.) Reply with the text only.",
+  "must": [
+   "product manage|\\bPM\\b"
+  ]
+ },
+ {
+  "id": "t3-v3",
+  "prompt": "Write a cold sales email offering an AI-powered meeting-notes tool to a head of operations. (Variant 3.) Reply with the text only.",
+  "must": [
+   "meeting",
+   "note"
+  ]
+ },
+ {
+  "id": "t4-v3",
+  "prompt": "Write three paragraphs for a blog post about why small teams should write design docs. (Variant 3.) Reply with the text only.",
+  "paragraphs": 3
+ }
+]

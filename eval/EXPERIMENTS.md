@@ -1,5 +1,35 @@
 # Experiments
 
+## 2026-12-23: Claude Sonnet 5.6 in place of Sonnet 5.5
+
+**Question:** should `build_ai.py` sample `claude-sonnet-5-6` instead of `claude-sonnet-5-5`?
+
+**Answer: RECALIBRATE.** Sonnet 5.6 follows the prompts as well as 5.5 and is faster and cheaper per item. But the rules flag far fewer of its samples, so swapping it in without resetting the rule tiers would leave them tuned to the older model. Nothing in `build_ai.py`, `ruleqa.mjs` or `rules/tells.json` has changed.
+
+`node eval/compare_models.mjs claude-sonnet-5-5 claude-sonnet-5-6` sent 20 of `build_ai.py`'s 24 prompts to each model three times (60 runs each, no errors, and the CLI confirmed the served model every time). The repo has no logged inputs beyond those prompts.
+
+| | Sonnet 5.5 | Sonnet 5.6 | Difference, 95% interval |
+| --- | --- | --- | --- |
+| Followed the prompt | 60 of 60 (94.0% to 100%) | 60 of 60 (94.0% to 100%) | none seen |
+| Flagged by at least one rule | 18 of 60 (30.0%) | 7 of 60 (11.7%) | -18.3 points (-30.0 to -6.7) |
+| Latency, p50 / p95 | 3.5 s / 6.5 s | 2.3 s / 4.2 s | p50 ratio 0.66 (0.55 to 0.72) |
+| Cost per 1,000 items | $3.77 | $3.06 | ratio 0.81 (0.74 to 0.90) |
+
+Both models cost $2 / $10 per million tokens, so the saving comes only from shorter replies (294 output tokens against 365).
+
+### What this doesn't show
+
+- "Followed the prompt" means checks a program can make: long enough to keep, no preamble or closing comment, the right topic, the right number of paragraphs. Both models hit the ceiling, so it can't rank them.
+- One check was wrong at first. It wanted the word "logistics" and failed four emails (one from 5.5, three from 5.6) that pitched freight or shipping software. We widened it after reading them and re-scored the same runs. The verdict was RECALIBRATE before and after.
+- Calls went through the `claude` CLI, because the cloud session had no API key. `build_ai.py` uses the API route. Some emails mentioned the holidays, so the CLI seems to tell the model the date. Cost leaves out the CLI's own prompt.
+- The corpus samples what people's models write, so a lower flag rate is a fact about Sonnet 5.6 and no reason to prefer it as a sample.
+
+### Before swapping
+
+1. Change the model in `MODELS` in `build_ai.py` and add its label to `MODEL_NAMES` in `ruleqa.mjs`, which calls no model itself.
+2. Decide what to do with the old rows. `build_ai.py` keeps every row already in `ai.jsonl`, so changing `MODELS` alone leaves the 24 Sonnet 5.5 samples in and makes Sonnet two fifths of the corpus.
+3. Run `build_ai.py`, `ruleqa.mjs` and `score.mjs` where the human corpus is. Expect recall to fall from 43.8%, and check which rules change tier before publishing.
+
 ## 2026-12-14: a learned second stage for recall
 
 **Question:** can a cheap model catch much more machine prose than the rules, while flagging no more than 6.4% of human prose?
