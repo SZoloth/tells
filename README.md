@@ -4,7 +4,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/card/tells-dark-phone.png">
   <source media="(max-width: 600px)" srcset="docs/card/tells-light-phone.png">
   <source media="(prefers-color-scheme: dark)" srcset="docs/card/tells-dark.png">
-  <img alt="tells points at the words that sound like a machine. 391 rules. Gives the line, the words and advice. No model calls. MIT license." src="docs/card/tells-light.png">
+  <img alt="A truffle pig, nose down. tells sniffs out words that sound like a machine, and says what to write instead. Tool Facts. Reads any text file. Serving size: 1 draft, tells draft.md. Adds 106 tokens to your agent on a sample run. Model calls, network calls, dependencies and files written: 0. Ingredients: JavaScript, 232 rules. MIT license." src="docs/card/tells-light.png">
 </picture>
 
 Tells finds the phrases and sentence shapes that make prose read machine-made, and says what to write instead. It runs in the browser, in Node and in [Margin](https://github.com/SZoloth/margin), with no dependencies and nothing sent anywhere.
