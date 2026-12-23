@@ -1,5 +1,12 @@
 # Tells
 
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/card/tells-dark-phone.png">
+  <source media="(max-width: 600px)" srcset="docs/card/tells-light-phone.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/card/tells-dark.png">
+  <img alt="tells points at the words that sound like a machine. 391 rules. Gives the line, the words and advice. No model calls. MIT license." src="docs/card/tells-light.png">
+</picture>
+
 Tells finds the phrases and sentence shapes that make prose read machine-made, and says what to write instead. It runs in the browser, in Node and in [Margin](https://github.com/SZoloth/margin), with no dependencies and nothing sent anywhere.
 
 Try it at [szoloth.com/tells](https://szoloth.com/tells).
