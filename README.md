@@ -19,6 +19,16 @@ const engine = compile(rulesJson);   // rules/tells.json
 const { matches } = scan(engine, text);
 ```
 
+## Arena
+
+A small game in the browser. Two drafts of the same message sit side by side, one of them a model's reply left alone. Pick the raw one, then see what gives it away. The X-ray turns every word into a bar, so you can judge a draft by its shape. "Your draft" runs the same checks on anything you paste.
+
+```sh
+node arena/serve.mjs       # http://127.0.0.1:4397/arena/
+```
+
+The 15 raw drafts are word for word, picked from the 150 replies five models gave (`eval/arena-drafts.jsonl`) because they show the patterns. An AI editor rewrote each one from the same request. They are examples, and say nothing about how often models write this way.
+
 ## Chrome extension
 
 The extension underlines tells in the text box you're typing in, with a count in the corner that opens the notes. It runs on Gmail, LinkedIn and X; for any other site, click the toolbar button and choose "Turn on for this site", and Chrome asks you to allow that one site. Right-click selected text and choose "Check with Tells" to check anything on a page. The toolbar button also turns it off for a site. It needs no API key, because it calls no model.

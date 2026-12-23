@@ -1,6 +1,6 @@
 ---
 name: verify-tells
-description: Prove a Tells change works where people use it - the `tells` command and the Chrome extension's checker page. Use before calling a change to this repo done, or when asked to verify, run or demo tells.
+description: Prove a Tells change works where people use it - the `tells` command, the Chrome extension's checker page and the arena game. Use before calling a change to this repo done, or when asked to verify, run or demo tells.
 ---
 
 # Verify Tells
@@ -21,6 +21,7 @@ export EV="${TMPDIR:-/tmp}/tells-verify" AGENT_BROWSER_SESSION=tells-verify; mkd
   ```
 
   Ready when `curl -fsS http://127.0.0.1:4398/check.html` prints the page and `lsof -tnP -iTCP:4398 -sTCP:LISTEN` prints the pid in `$EV/http.pid`. A different pid means an older server is answering.
+- **Arena:** `node arena/serve.mjs 4397`. Ready when it prints its address.
 
 ## Doctor
 
@@ -32,7 +33,7 @@ echo "Order me the soup." | node bin/tells.mjs - && echo ok   # the rules file l
 lsof -nP -iTCP:4398 -sTCP:LISTEN                  # the owner should be the pid you started
 ```
 
-Port already taken by something you did not start: use another port. Never stop someone else's process.
+Port already taken by something you did not start: use another port, and change it in the recipe's URLs too. Never stop someone else's process.
 
 ## Drive
 
