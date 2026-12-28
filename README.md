@@ -7,6 +7,8 @@
   <img alt="A truffle pig, nose down. tells sniffs out words that sound like a machine, and says what to write instead. Tool Facts. Reads any text file. Serving size: 1 draft, tells draft.md. Adds 106 tokens to your agent on a sample run. Model calls, network calls, dependencies and files written: 0. Ingredients: JavaScript, 232 rules. MIT license." src="docs/card/tells-light.png">
 </picture>
 
+`tells` is one of the [Primitives](https://primitives.szoloth.com), small, finished tools that make your agent more capable.
+
 Tells finds the phrases and sentence shapes that make prose read machine-made, and says what to write instead. It runs in the browser, in Node and in [Margin](https://github.com/SZoloth/margin), with no dependencies and nothing sent anywhere.
 
 Try it at [szoloth.com/tells](https://szoloth.com/tells).
